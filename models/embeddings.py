@@ -17,3 +17,7 @@ class PositionalEmcoding(nn.Module):
     def __init__(self, d_model: int, seq_len: int, dropout: int):
         super().__init__()
         self.d_model = d_model
+        dropout = nn.Dropout(dropout)
+
+    def forward(self, x): #positional encoding for transformer
+        
