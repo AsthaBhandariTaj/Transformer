@@ -20,6 +20,21 @@ class PositionalEncoding(nn.Module):
         self.seq_len = seq_len
         self.dropout = nn.Dropout(dropout)
 
+        pe = torch.zeros(seq_len,d_model)
+        position = torch.arange(0, seq_lenght).unsqueeze(1)
+        self.div_term =torch.exp(torch.arange(0,d_model,2)*-math.log(1000)/d_model) 
+        number = position * div_term
+        pe[:, 0::2] = torch.sin(number)
+        pe[:, 1::2] = torch.cos(number)
+        pe = pe.unsqueeze(0)
+        
+
+        
+
+
+
+
+
 
 
 
