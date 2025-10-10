@@ -13,11 +13,14 @@ class Embedding(nn.module):
         return self.embedding_layer(x)*math.sqrt(self.d_model)
 
         
-class PositionalEmcoding(nn.Module):
-    def __init__(self, d_model: int, seq_len: int, dropout: int):
+class PositionalEncoding(nn.Module)
+    def __init__(self, d_model:int,seq_len:int, dropout):
         super().__init__()
         self.d_model = d_model
-        dropout = nn.Dropout(dropout)
+        self.seq_len = seq_len
+        self.dropout = nn.Dropout(dropout)
+        
 
-    def forward(self, x): #positional encoding for transformer
+
+
         
