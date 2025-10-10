@@ -13,13 +13,13 @@ class Embedding(nn.module):
         return self.embedding_layer(x)*math.sqrt(self.d_model)
 
         
-class PositionalEncoding(nn.Module)
+class PositionalEncoding(nn.Module):
     def __init__(self, d_model:int,seq_len:int, dropout):
         super().__init__()
         self.d_model = d_model
         self.seq_len = seq_len
         self.dropout = nn.Dropout(dropout)
-        
+
 
 
 
