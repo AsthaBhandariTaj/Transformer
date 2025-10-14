@@ -27,7 +27,14 @@ class PositionalEncoding(nn.Module):
         pe[:, 0::2] = torch.sin(number)
         pe[:, 1::2] = torch.cos(number)
         pe = pe.unsqueeze(0)
+        self.register_buffer('pe', pe)
+
+    def forward(self, x):
+        return x + self.pe[:, :x.shape[1],:].requires_grad_(false)
+
         
+    
+    
 
         
 
